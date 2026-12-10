@@ -44,8 +44,6 @@ select t.system_code,
        t.max_amount,
        t.action,
        t.is_active,
-       case when exists (select 1 from user_procedures p
-                          where p.object_name || '.' || p.procedure_name = upper(t.action))
-            then 'OK' else 'MISSING' end as action_status
+       city_util_pkg.action_status(t.action) as action_status
   from typ t
   join sys s on s.system_code = t.system_code;

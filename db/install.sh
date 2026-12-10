@@ -45,7 +45,7 @@ if [[ "${1:-}" == "--reset" ]]; then
 fi
 
 echo "== Users";        run_sysdba "$DB_DIR/admin/create_users.sql"
-echo "== City tables";  CHECK_ERRORS=0 run_as GV_CITY "$GV_CITY_PASSWORD" "$DB_DIR"/city/01_tables.sql "$DB_DIR"/city/02_views.sql
+echo "== City tables";  CHECK_ERRORS=0 run_as GV_CITY "$GV_CITY_PASSWORD" "$DB_DIR"/city/01_tables.sql
 echo "== Bank";         run_as GV_BANK "$GV_BANK_PASSWORD" \
   "$DB_DIR"/bank/01_tables.sql "$DB_DIR"/bank/02_bank_err.pks \
   "$DB_DIR"/bank/03_bank_account_pkg.pks "$DB_DIR"/bank/04_bank_txn_pkg.pks \
@@ -55,7 +55,8 @@ echo "== City engine";  run_as GV_CITY "$GV_CITY_PASSWORD" \
   "$DB_DIR"/city/03_city_util_pkg.pks "$DB_DIR"/city/04_city_actions_pkg.pks \
   "$DB_DIR"/city/05_bank_actions_pkg.pks "$DB_DIR"/city/06_city_sim_pkg.pks \
   "$DB_DIR"/city/03_city_util_pkg.pkb "$DB_DIR"/city/04_city_actions_pkg.pkb \
-  "$DB_DIR"/city/05_bank_actions_pkg.pkb "$DB_DIR"/city/06_city_sim_pkg.pkb
+  "$DB_DIR"/city/05_bank_actions_pkg.pkb "$DB_DIR"/city/06_city_sim_pkg.pkb \
+  "$DB_DIR"/city/07_views.sql
 echo "== Simulator job (every $SIM_INTERVAL_MINUTES min, $SIM_EVENTS_PER_TICK event(s) per run)"
 run_as GV_CITY "$GV_CITY_PASSWORD" <(echo "begin city_sim_pkg.start_job($SIM_INTERVAL_MINUTES, $SIM_EVENTS_PER_TICK); end;"; echo "/")
 echo "Done."

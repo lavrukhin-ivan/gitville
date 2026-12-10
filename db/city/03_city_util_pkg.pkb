@@ -30,5 +30,15 @@ create or replace package body city_util_pkg as
       return 'citizen #' || p_person_id;
   end person_name;
 
+  function action_status(p_action in varchar2) return varchar2 is
+    l_cnt pls_integer;
+  begin
+    -- In definer-rights code USER_ views describe the package owner, not the caller.
+    select count(*) into l_cnt
+      from user_procedures
+     where object_name || '.' || procedure_name = upper(p_action);
+    return case when l_cnt > 0 then 'OK' else 'MISSING' end;
+  end action_status;
+
 end city_util_pkg;
 /

@@ -23,5 +23,9 @@ create or replace package city_util_pkg as
 
   function person_name(p_person_id in number) return varchar2;
 
+  -- 'OK' if an event_type.action names an existing GV_CITY procedure, else 'MISSING'.
+  -- Runs with GV_CITY's rights, so the answer is the same whoever asks.
+  function action_status(p_action in varchar2) return varchar2;
+
 end city_util_pkg;
 /
