@@ -51,7 +51,11 @@ echo "== Bank";         run_as GV_BANK "$GV_BANK_PASSWORD" \
   "$DB_DIR"/bank/03_bank_account_pkg.pks "$DB_DIR"/bank/04_bank_txn_pkg.pks \
   "$DB_DIR"/bank/03_bank_account_pkg.pkb "$DB_DIR"/bank/04_bank_txn_pkg.pkb \
   "$DB_DIR"/bank/05_views.sql "$DB_DIR"/bank/06_grants.sql
-echo "== City engine";  run_as GV_CITY "$GV_CITY_PASSWORD" "$DB_DIR"/city/03_city_sim_pkg.pks "$DB_DIR"/city/03_city_sim_pkg.pkb
+echo "== City engine";  run_as GV_CITY "$GV_CITY_PASSWORD" \
+  "$DB_DIR"/city/03_city_util_pkg.pks "$DB_DIR"/city/04_city_actions_pkg.pks \
+  "$DB_DIR"/city/05_bank_actions_pkg.pks "$DB_DIR"/city/06_city_sim_pkg.pks \
+  "$DB_DIR"/city/03_city_util_pkg.pkb "$DB_DIR"/city/04_city_actions_pkg.pkb \
+  "$DB_DIR"/city/05_bank_actions_pkg.pkb "$DB_DIR"/city/06_city_sim_pkg.pkb
 echo "== Simulator job (every $SIM_INTERVAL_MINUTES min, $SIM_EVENTS_PER_TICK event(s) per run)"
 run_as GV_CITY "$GV_CITY_PASSWORD" <(echo "begin city_sim_pkg.start_job($SIM_INTERVAL_MINUTES, $SIM_EVENTS_PER_TICK); end;"; echo "/")
 echo "Done."
